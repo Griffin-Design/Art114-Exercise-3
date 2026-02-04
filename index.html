@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Forms and Variables</title>
+    <style>
+      label,
+      input {
+        display: block;
+        margin-bottom: 0.5em;
+      }
+      #container {
+        border: 2px solid #333;
+        border-radius: 10px;
+        padding: 20px;
+        background-color: #f9f9f9;
+        width: fit-content;
+      }
+      #output {
+        min-height: 40px;
+        margin-top: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Forms and Variables</h1>
+    <div id="container">
+      <form name="myForm">
+        <label for="name">Name:</label>
+        <input id="name" type="text" placeholder="Your Name" required />
+
+        <label for="email">Email:</label>
+        <input id="email" type="email" placeholder="Your Email" required />
+
+        <label for="age">Age:</label>
+        <input id="age" type="number" placeholder="Your Age" required />
+
+        <input type="submit" value="Submit" />
+      </form>
+      <div id="output"></div>
+    </div>
+    <script>
+      // Assign action to form when submitted
+      document.forms['myForm'].onsubmit = () => {
+        // retrieve submitted values
+        const name = document.forms['myForm']['name'].value;
+        const email = document.forms['myForm']['email'].value;
+        const age = document.forms['myForm']['age'].value;
+
+        // write name linked to an email, followed by the submitted age into output div
+        const outputDiv = document.getElementById('output');
+        outputDiv.innerHTML = `<a href="mailto:${email}">${name}</a>, ${age}`;
+        
+        // don't actually submit the form to an action
+        return false;
+      };
+    </script>
+  </body>
+</html>
